@@ -11,7 +11,7 @@ function stopMedia(){document.querySelectorAll('audio').forEach(a=>a.pause());re
 /* Original instrumental loops, one per game. Only one plays, only during a round. */
 const musicFiles={catch:'music-ideas.mp3',balloon:'music-balloons.mp3'};
 const music={};
-for(const id in musicFiles){const a=new Audio(musicFiles[id]);a.loop=true;a.preload='auto';a.volume=.45;a.className='game-music';a.style.display='none';a.setAttribute('aria-hidden','true');document.body.append(a);music[id]=a;}
+for(const id in musicFiles){const a=new Audio(musicFiles[id]);a.loop=true;a.preload='none';a.volume=.45;a.className='game-music';a.style.display='none';a.setAttribute('aria-hidden','true');document.body.append(a);music[id]=a;}
 let musicMuted=false;try{musicMuted=localStorage.getItem('lian-arcade-music-muted')==='1';}catch(e){}
 function resumeMusic(id){const a=music[id];if(!a||musicMuted||!a.paused)return;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{});}
 function startMusic(id){const a=music[id];if(!a)return;try{a.currentTime=0;}catch(e){}if(musicMuted)return;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{});}

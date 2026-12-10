@@ -348,11 +348,10 @@ let jingleReady=false,jingleLoading=false,jinglePos=0,jingleTimer=null;
 async function loadJingle(){
   if(jingleReady||jingleLoading)return; jingleLoading=true;
   try{
-    const r=await fetch('lian-jingle-b64.txt',{cache:'no-store'});
-    const t=await r.text();
-    const bin=atob(t.replace(/\s/g,''));
-    const bytes=new Uint8Array(bin.length);
-    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    /* Same song file as the player above (the browser can reuse it), kept whole in memory for exact slices. */
+    const r=await fetch('lian-jingle.mp3');
+    if(!r.ok)throw new Error('jingle '+r.status);
+    const bytes=await r.arrayBuffer();
     jingle.src=URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'}));
     jingle.load();
     jingleReady=true;
@@ -376,6 +375,6 @@ function playJingleSlice(){
 window.__jingle=jingle;window.__playSlice=playJingleSlice;window.__jingleState=()=>({pos:Math.round(jinglePos*100)/100,paused:jingle.paused,t:Math.round(jingle.currentTime*100)/100,ready:jingle.readyState,jr:jingleReady,dur:jingle.duration,src:(jingle.src||'').slice(0,40)});
 
 </script>
-<script src="games.js?v=7"></script>
+<script src="games.js?v=8"></script>
 </body>
 </html>
